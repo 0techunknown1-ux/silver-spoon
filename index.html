@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silver Spoon Caterers | Luxury Catering in Banjara Hills, Hyderabad</title>
+  <meta name="description" content="Silver Spoon Caterers (సిల్వర్ స్పూన్ క్యాటరర్) offers luxury wedding, corporate, and private event catering in Banjara Hills, Hyderabad." />
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Noto Sans Telugu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              deep: '#123D32',
+              dark: '#0C2A22',
+              light: '#1B5647',
+            },
+            gold: {
+              champagne: '#D6B36A',
+              light: '#E6CA8E',
+              dark: '#B89348',
+            },
+            ivory: '#FAF7F0',
+            charcoal: '#202321',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            telugu: ['"Noto Sans Telugu"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #FAF7F0;
+      color: #202321;
+    }
+
+    /* Gold decorative line */
+    .gold-divider {
+      height: 2px;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, #D6B36A, transparent);
+    }
+
+    /* Sticky glass navbar on scroll */
+    .header-scrolled {
+      background-color: rgba(18, 61, 50, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      border-bottom: 1px solid rgba(214, 179, 106, 0.28);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Soft bounce for hero scroll indicator */
+    @keyframes softBounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 8px); }
+    }
+    .animate-scroll-hint {
+      animation: softBounce 2.2s infinite ease-in-out;
+    }
+
+    /* Smooth card fade for menu filter */
+    .fade-in-card {
+      animation: fadeCard 0.4s ease forwards;
+    }
+    @keyframes fadeCard {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-champagne selection:text-emerald-deep">
+
+  <!-- 1. RESPONSIVE NAVIGATION BAR -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-emerald-dark/40 backdrop-blur-sm border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded-full border border-gold-champagne/80 bg-emerald-deep flex items-center justify-center shadow-md group-hover:bg-gold-champagne transition-colors duration-300">
+            <span class="font-serif text-base font-bold text-gold-champagne group-hover:text-emerald-deep transition-colors">SS</span>
+          </div>
+          <div class="leading-tight truncate">
+            <span class="block font-serif text-lg sm:text-xl font-semibold text-white tracking-wide truncate">
+              Silver Spoon <span class="text-gold-champagne">Caterers</span>
+            </span>
+            <span class="block font-telugu text-[11px] text-gold-light/90 tracking-wide truncate">
+              సిల్వర్ స్పూన్ క్యాటరర్
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-white/90">
+          <a href="#about" class="hover:text-gold-champagne transition-colors py-1">About</a>
+          <a href="#services" class="hover:text-gold-champagne transition-colors py-1">Services</a>
+          <a href="#menu" class="hover:text-gold-champagne transition-colors py-1">Menu</a>
+          <a href="#contact" class="hover:text-gold-champagne transition-colors py-1">Contact</a>
+          <a href="#contact" class="px-6 py-2.5 rounded-full bg-gold-champagne text-emerald-deep font-semibold hover:bg-gold-light transition-all shadow-lg hover:-translate-y-0.5">
+            Book Catering
+          </a>
+        </nav>
+
+        <!-- Mobile / Tablet Hamburger Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl text-white hover:text-gold-champagne border border-white/20 bg-emerald-deep/60 focus:outline-none">
+          <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Drawer Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-emerald-dark/98 backdrop-blur-xl border-t border-gold-champagne/25 px-5 pt-4 pb-6 shadow-2xl">
+      <div class="flex flex-col space-y-2">
+        <a href="#about" class="mobile-link px-4 py-3 rounded-xl text-white/95 hover:bg-emerald-deep hover:text-gold-champagne font-medium transition-colors">About Us</a>
+        <a href="#services" class="mobile-link px-4 py-3 rounded-xl text-white/95 hover:bg-emerald-deep hover:text-gold-champagne font-medium transition-colors">Catering Services</a>
+        <a href="#menu" class="mobile-link px-4 py-3 rounded-xl text-white/95 hover:bg-emerald-deep hover:text-gold-champagne font-medium transition-colors">Special Food Menu</a>
+        <a href="#contact" class="mobile-link px-4 py-3 rounded-xl text-white/95 hover:bg-emerald-deep hover:text-gold-champagne font-medium transition-colors">Contact & Booking</a>
+        <a href="#contact" class="mobile-link mt-2 text-center px-6 py-3.5 rounded-full bg-gold-champagne text-emerald-deep font-semibold shadow-lg hover:bg-gold-light transition-colors">
+          Book Catering
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. FULL-SCREEN HERO SECTION -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-emerald-deep pt-20">
+    <!-- Background Image -->
+    <img
+      src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1920&q=85"
+      onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/123D32/D6B36A?text=Silver+Spoon+Caterers';"
+      alt="Luxury Indian catering buffet setup"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+    />
+    <!-- Dark Emerald Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-emerald-dark/85 via-emerald-deep/75 to-emerald-dark/92"></div>
+
+    <!-- Subtle Decorative Border on Desktop -->
+    <div class="hidden xl:block absolute inset-8 border border-gold-champagne/25 rounded-3xl pointer-events-none"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-14 sm:py-20">
+      <!-- Rating Badge -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-gold-champagne/45 text-gold-light text-xs sm:text-sm font-medium mb-7 shadow-lg">
+        <span class="text-gold-champagne">⭐ 4.9/5 Google Rating</span>
+        <span class="text-gold-champagne/60 hidden sm:inline">|</span>
+        <span>152 Customer Reviews</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.15] tracking-tight mb-6">
+        Exceptional Food.<br />
+        <span class="text-gold-champagne italic font-medium">Extraordinary Celebrations.</span>
+      </h1>
+
+      <!-- Subheading -->
+      <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg lg:text-xl text-ivory/90 font-light leading-relaxed mb-10 px-2">
+        Bringing people together through unforgettable flavours, beautiful presentations and exceptional catering experiences.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md sm:max-w-none mx-auto">
+        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold-champagne text-emerald-deep font-semibold text-sm sm:text-base tracking-wide hover:bg-gold-light transition-all shadow-xl hover:-translate-y-0.5 text-center">
+          Explore Our Menu
+        </a>
+        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full border border-gold-champagne/80 bg-emerald-dark/40 backdrop-blur-sm text-white font-semibold text-sm sm:text-base tracking-wide hover:bg-white hover:text-emerald-deep transition-all text-center">
+          Book Your Catering
+        </a>
+      </div>
+
+      <p class="mt-8 text-xs tracking-[0.2em] uppercase text-ivory/75">
+        Banjara Hills, Hyderabad • Telangana
+      </p>
+    </div>
+
+    <!-- Scroll-Down Indicator -->
+    <a href="#about" aria-label="Scroll to About section" class="absolute bottom-6 left-1/2 animate-scroll-hint z-10 flex flex-col items-center gap-1.5 text-gold-champagne/85 hover:text-gold-champagne transition-colors">
+      <span class="text-[10px] uppercase tracking-[0.25em]">Scroll</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- 3. ABOUT SILVER SPOON -->
+  <section id="about" class="py-16 sm:py-24 lg:py-28 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <!-- Image Side -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+              <img
+                src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x950/123D32/D6B36A?text=Indian+Cuisine';"
+                alt="Fine Indian culinary presentation by Silver Spoon Caterers"
+                class="w-full h-[340px] sm:h-[440px] lg:h-[500px] object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <!-- Rating Accent Badge -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-4 bg-emerald-deep text-white px-6 py-4 rounded-2xl shadow-xl border border-gold-champagne/40 text-center sm:text-left">
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-champagne leading-none">4.9 / 5</p>
+              <p class="text-xs text-ivory/85 mt-1">152 Customer Reviews</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy & Highlights Side -->
+        <div class="lg:col-span-7 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark mb-3">About Silver Spoon</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emerald-deep leading-tight mb-4">
+            Crafting Memorable Culinary Experiences
+          </h2>
+          <div class="gold-divider mb-6"></div>
+
+          <p class="text-charcoal/85 text-base sm:text-lg leading-relaxed mb-4">
+            At <strong class="text-emerald-deep">Silver Spoon Caterers</strong> (<span class="font-telugu text-emerald-deep">సిల్వర్ స్పూన్ క్యాటరర్</span>), every gathering is a celebration of flavour, warmth, and refined presentation. Located in Banjara Hills, Hyderabad, we bring together quality food, professional hospitality, and thoughtful event coordination.
+          </p>
+          <p class="text-charcoal/75 text-sm sm:text-base leading-relaxed mb-8">
+            From intimate family celebrations to grand receptions and corporate events, our focus remains on carefully prepared dishes, inviting buffet layouts, and memorable dining experiences for every guest.
+          </p>
+
+          <!-- 6 Highlight Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gold-champagne/25 shadow-sm">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-deep/10 text-emerald-deep flex items-center justify-center font-bold">✦</div>
+              <div>
+                <h3 class="font-semibold text-emerald-deep text-sm">Carefully Prepared Dishes</h3>
+                <p class="text-xs text-charcoal/70 mt-0.5">Rich flavours prepared with care and attention to quality.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gold-champagne/25 shadow-sm">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-deep/10 text-emerald-deep flex items-center justify-center font-bold">✦</div>
+              <div>
+                <h3 class="font-semibold text-emerald-deep text-sm">Vegetarian & Non-Vegetarian Options</h3>
+                <p class="text-xs text-charcoal/70 mt-0.5">Balanced spreads thoughtfully curated for all guests.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gold-champagne/25 shadow-sm">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-deep/10 text-emerald-deep flex items-center justify-center font-bold">✦</div>
+              <div>
+                <h3 class="font-semibold text-emerald-deep text-sm">Professional Catering Team</h3>
+                <p class="text-xs text-charcoal/70 mt-0.5">Courteous staff committed to gracious hospitality.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gold-champagne/25 shadow-sm">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-deep/10 text-emerald-deep flex items-center justify-center font-bold">✦</div>
+              <div>
+                <h3 class="font-semibold text-emerald-deep text-sm">Well-Organized Event Service</h3>
+                <p class="text-xs text-charcoal/70 mt-0.5">Smooth setup and timely coordination throughout your event.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gold-champagne/25 shadow-sm">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-deep/10 text-emerald-deep flex items-center justify-center font-bold">✦</div>
+              <div>
+                <h3 class="font-semibold text-emerald-deep text-sm">Attention to Presentation & Detail</h3>
+                <p class="text-xs text-charcoal/70 mt-0.5">Refined displays that elevate your celebration ambience.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-gold-champagne/25 shadow-sm">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-deep/10 text-emerald-deep flex items-center justify-center font-bold">✦</div>
+              <div>
+                <h3 class="font-semibold text-emerald-deep text-sm">Flexible Catering Arrangements</h3>
+                <p class="text-xs text-charcoal/70 mt-0.5">Tailored setups suited for intimate or grand occasions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OUR CATERING SERVICES -->
+  <section id="services" class="py-16 sm:py-24 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark mb-3">Tailored Hospitality</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emerald-deep mb-4">Our Catering Services</h2>
+        <div class="gold-divider mx-auto mb-5"></div>
+        <p class="text-charcoal/75 text-sm sm:text-base lg:text-lg">
+          Memorable flavours and attentive service tailored to every celebration in Hyderabad.
+        </p>
+      </div>
+
+      <!-- Responsive Grid: 1 col mobile, 2 col tablet, 3 col desktop -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+  </section>
+
+  <!-- 5. OUR SPECIAL FOOD MENU -->
+  <section id="menu" class="py-16 sm:py-24 lg:py-28 bg-emerald-deep text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-champagne mb-3">Culinary Showcase</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Our Special Food Menu</h2>
+        <div class="gold-divider mx-auto mb-5"></div>
+        <p class="text-ivory/80 text-sm sm:text-base lg:text-lg">
+          Explore our curated food categories and signature favourites for your celebration.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div id="menu-tabs" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 sm:mb-12 reveal"></div>
+
+      <!-- Filtered Menu Items Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+      <p class="text-center text-xs sm:text-sm text-gold-light/85 italic mt-10">
+        *These are suggested menu highlights and can be customized to suit your event preferences.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT & BOOKING ENQUIRY SECTION -->
+  <section id="contact" class="py-16 sm:py-24 lg:py-28 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark mb-3">Reserve Your Date</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emerald-deep mb-4">Book Your Catering</h2>
+        <div class="gold-divider mx-auto mb-5"></div>
+        <p class="text-charcoal/75 text-sm sm:text-base lg:text-lg">
+          Share your event details and our team will get in touch to plan your dining experience.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Business Details Card -->
+        <div class="lg:col-span-5 bg-emerald-deep text-white rounded-3xl p-7 sm:p-10 shadow-2xl border border-gold-champagne/30 reveal">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-gold-champagne">Silver Spoon Caterers</h3>
+          <p class="font-telugu text-sm text-gold-light/90 mt-1 mb-6">సిల్వర్ స్పూన్ క్యాటరర్</p>
+
+          <div class="space-y-6 text-sm sm:text-base">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-gold-champagne font-semibold mb-1">Address</p>
+              <p class="text-ivory/85 leading-relaxed">
+                Silver Tower, 8-2-610, Cross 3, Road #10 W, Gouri Shankar Nagar Colony, Banjara Hills, Hyderabad, Telangana 500034.
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-wider text-gold-champagne font-semibold mb-1">Phone</p>
+              <a href="tel:+918639634055" class="text-lg font-semibold text-white hover:text-gold-champagne transition-colors">
+                +91 86396 34055
+              </a>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-wider text-gold-champagne font-semibold mb-1">Website</p>
+              <p class="text-ivory/85">silverspooncaterers.in</p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-wider text-gold-champagne font-semibold mb-1">Business Hours</p>
+              <p class="text-ivory/85">Open until 7 PM</p>
+              <p class="text-xs text-ivory/65 mt-0.5">(Confirm daily timings before publishing)</p>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-gold-champagne/25 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-gold-champagne font-semibold text-sm">⭐ 4.9/5 Google Rating</p>
+              <p class="text-xs text-ivory/75">152 Customer Reviews</p>
+            </div>
+            <a href="tel:+918639634055" class="px-5 py-2.5 rounded-full bg-gold-champagne text-emerald-deep font-semibold text-sm hover:bg-gold-light transition-colors">
+              Call Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Enquiry Form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-gold-champagne/25 reveal">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emerald-deep mb-2">Send an Enquiry</h3>
+          <p class="text-sm text-charcoal/70 mb-7">Fill in the details below and we will reach out promptly.</p>
+
+          <form id="booking-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-2">Full Name *</label>
+                <input type="text" id="fullName" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-ivory/50 focus:bg-white focus:border-gold-champagne focus:ring-2 focus:ring-gold-champagne/30 outline-none text-sm transition" />
+              </div>
+              <div>
+                <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-2">Phone Number *</label>
+                <input type="tel" id="phone" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-ivory/50 focus:bg-white focus:border-gold-champagne focus:ring-2 focus:ring-gold-champagne/30 outline-none text-sm transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-2">Email Address</label>
+                <input type="email" id="email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-ivory/50 focus:bg-white focus:border-gold-champagne focus:ring-2 focus:ring-gold-champagne/30 outline-none text-sm transition" />
+              </div>
+              <div>
+                <label for="eventType" class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-2">Event Type *</label>
+                <select id="eventType" required class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-ivory/50 focus:bg-white focus:border-gold-champagne focus:ring-2 focus:ring-gold-champagne/30 outline-none text-sm transition">
+                  <option value="">Select Event Type</option>
+                  <option value="Wedding Catering">Wedding Catering</option>
+                  <option value="Corporate Catering">Corporate Catering</option>
+                  <option value="Birthday Party Catering">Birthday Party Catering</option>
+                  <option value="Engagement Catering">Engagement Catering</option>
+                  <option value="Private Party Catering">Private Party Catering</option>
+                  <option value="Family Functions">Family Functions</option>
+                  <option value="Reception Catering">Reception Catering</option>
+                  <option value="Outdoor Catering">Outdoor Catering</option>
+                  <option value="Special Occasion Catering">Special Occasion Catering</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="guestCount" class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-2">Guest Count</label>
+                <input type="number" id="guestCount" min="10" placeholder="e.g., 150" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-ivory/50 focus:bg-white focus:border-gold-champagne focus:ring-2 focus:ring-gold-champagne/30 outline-none text-sm transition" />
+              </div>
+              <div>
+                <label for="eventDate" class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-2">Event Date</label>
+                <input type="date" id="eventDate" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-ivory/50 focus:bg-white focus:border-gold-champagne focus:ring-2 focus:ring-gold-champagne/30 outline-none text-sm transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-emerald-deep mb-2">Message / Preferences</label>
+              <textarea id="message" rows="3" placeholder="Tell us about your preferred menu, venue, or special requests..." class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-ivory/50 focus:bg-white focus:border-gold-champagne focus:ring-2 focus:ring-gold-champagne/30 outline-none text-sm transition resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-full bg-emerald-deep text-gold-champagne font-semibold text-sm sm:text-base tracking-wide hover:bg-emerald-dark transition-all shadow-lg border border-gold-champagne/40">
+              Submit Catering Enquiry
+            </button>
+          </form>
+
+          <!-- Confirmation Toast / Box -->
+          <div id="form-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-deep/10 border border-emerald-deep/25 text-emerald-deep">
+            <h4 class="font-serif text-xl font-bold mb-1">Thank You!</h4>
+            <p id="form-success-text" class="text-sm text-charcoal/80"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-emerald-deep text-white border-t border-gold-champagne/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-white">Silver Spoon <span class="text-gold-champagne">Caterers</span></h3>
+          <p class="font-telugu text-sm text-gold-light/90 mt-1 mb-3">సిల్వర్ స్పూన్ క్యాటరర్</p>
+          <p class="text-sm text-ivory/75 leading-relaxed">
+            Quality food, gracious hospitality, and refined presentation for every celebration in Hyderabad.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gold-champagne font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-ivory/80">
+            <li><a href="#hero" class="hover:text-gold-champagne transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-gold-champagne transition-colors">About Us</a></li>
+            <li><a href="#services" class="hover:text-gold-champagne transition-colors">Our Services</a></li>
+            <li><a href="#menu" class="hover:text-gold-champagne transition-colors">Special Food Menu</a></li>
+            <li><a href="#contact" class="hover:text-gold-champagne transition-colors">Book Catering</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-gold-champagne font-semibold mb-4">Contact</h4>
+          <p class="text-sm text-ivory/80 leading-relaxed mb-2">
+            Silver Tower, 8-2-610, Cross 3, Road #10 W, Gouri Shankar Nagar Colony, Banjara Hills, Hyderabad, Telangana 500034.
+          </p>
+          <a href="tel:+918639634055" class="text-sm font-semibold text-gold-champagne hover:underline">+91 86396 34055</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/60">
+        <p>© <span id="year"></span> Silver Spoon Caterers. All rights reserved.</p>
+        <p>Banjara Hills, Hyderabad, Telangana</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Dynamic Copyright Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navbar scroll styling
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('header-scrolled');
+      } else {
+        navbar.classList.remove('header-scrolled');
+      }
+    });
+
+    // Mobile Menu Drawer Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      const shouldOpen = forceClose ? false : !isOpen;
+      mobileMenu.classList.toggle('hidden', !shouldOpen);
+      iconMenu.classList.toggle('hidden', shouldOpen);
+      iconClose.classList.toggle('hidden', !shouldOpen);
+      mobileBtn.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
+    mobileBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // 9 Catering Services Data
+    const servicesData = [
+      {
+        title: "Wedding Catering",
+        desc: "Grand culinary spreads, live counters, and graceful service designed to make your wedding celebration unforgettable.",
+        img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Corporate Catering",
+        desc: "Punctual, polished catering tailored for conferences, executive luncheons, seminars, and corporate events.",
+        img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Birthday Party Catering",
+        desc: "Delicious starters, crowd-pleasing mains, and delightful desserts crafted for memorable birthday gatherings.",
+        img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Engagement Catering",
+        desc: "Elegant buffet arrangements and rich flavours that bring families together for your special announcement.",
+        img: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Private Party Catering",
+        desc: "Intimate, customized menus with attentive hospitality so you can relax and enjoy your gathering.",
+        img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Family Functions",
+        desc: "Warm, traditional catering service paired with beloved vegetarian and non-vegetarian classics.",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Reception Catering",
+        desc: "Sophisticated dining presentations and curated menus crafted for glamorous evening receptions.",
+        img: "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Outdoor Catering",
+        desc: "Well-organized open-air catering setups and live stations for garden, lawn, and destination venues.",
+        img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Special Occasion Catering",
+        desc: "Flexible, bespoke culinary arrangements for anniversaries, housewarmings, and festive milestones.",
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const servicesGrid = document.getElementById('services-grid');
+    servicesGrid.innerHTML = servicesData.map(service => `
+      <div class="group bg-ivory/70 rounded-2xl overflow-hidden border border-gold-champagne/25 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col reveal">
+        <div class="relative h-52 sm:h-56 overflow-hidden">
+          <img
+            src="${service.img}"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x500/123D32/D6B36A?text=${encodeURIComponent(service.title)}';"
+            alt="${service.title}"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-dark/60 via-transparent to-transparent"></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-emerald-deep mb-2">${service.title}</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed mb-6 flex-grow">${service.desc}</p>
+          <button
+            type="button"
+            onclick="selectService('${service.title}')"
+            class="w-full py-3 rounded-full border border-emerald-deep/25 text-emerald-deep font-semibold text-sm hover:bg-emerald-deep hover:text-gold-champagne hover:border-emerald-deep transition-all"
+          >
+            Enquire Now
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    function selectService(serviceName) {
+      const select = document.getElementById('eventType');
+      select.value = serviceName;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('fullName').focus(), 650);
+    }
+
+    // Menu Items Data with Category Filter Tabs (including 'All')
+    const menuItems = [
+      // Hyderabadi Specialities
+      { category: "Hyderabadi Specialities", name: "Hyderabadi Dum Biryani", desc: "Fragrant basmati rice slow-cooked with saffron and signature spices.", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80" },
+      { category: "Hyderabadi Specialities", name: "Mutton Biryani", desc: "Tender mutton layered with aromatic long-grain rice and rich masala.", img: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80" },
+      { category: "Hyderabadi Specialities", name: "Chicken Biryani", desc: "Classic spiced chicken dum biryani served with mirchi ka salan and raita.", img: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=700&q=80" },
+      { category: "Hyderabadi Specialities", name: "Traditional Hyderabadi Dishes", desc: "Authentic regional delicacies prepared with time-honoured flavours.", img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80" },
+
+      // Starters
+      { category: "Starters", name: "Kebabs", desc: "Succulent skewered kebabs marinated in rich herbs and aromatic spices.", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80" },
+      { category: "Starters", name: "Grilled Specialities", desc: "Smoky, char-grilled platters crafted to impress every palate.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80" },
+      { category: "Starters", name: "Chicken Starters", desc: "Crispy, tangy, and spiced chicken bites served fresh and hot.", img: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=700&q=80" },
+      { category: "Starters", name: "Vegetarian Starters", desc: "Flavourful paneer, vegetable tikki, and savoury starter selections.", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80" },
+
+      // Main Course
+      { category: "Main Course", name: "Indian Vegetarian Dishes", desc: "Creamy paneer gravies, seasonal sabzis, and rich traditional dals.", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80" },
+      { category: "Main Course", name: "Chicken Curries", desc: "Slow-simmered masala gravies with balanced aromatic spices.", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80" },
+      { category: "Main Course", name: "Mutton Specialities", desc: "Hearty, rich mutton curries paired beautifully with warm breads.", img: "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=700&q=80" },
+      { category: "Main Course", name: "Traditional Indian Cuisine", desc: "Wholesome classics curated to delight guests across all generations.", img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80" },
+
+      // Desserts
+      { category: "Desserts", name: "Rajasthani Rabdi", desc: "Rich, slow-reduced sweetened milk garnished with saffron and nuts.", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80" },
+      { category: "Desserts", name: "Rainbow Pudding", desc: "A visually stunning, velvety layered dessert loved by all ages.", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80" },
+      { category: "Desserts", name: "Traditional Indian Sweets", desc: "Timeless festive mithai prepared with pure, authentic flavours.", img: "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=700&q=80" },
+      { category: "Desserts", name: "Special Desserts", desc: "Curated sweet creations tailored for weddings and grand receptions.", img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80" },
+
+      // Live Food Counters
+      { category: "Live Food Counters", name: "Live Biryani Counter", desc: "Steaming handis opened fresh for guests with classic accompaniments.", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80" },
+      { category: "Live Food Counters", name: "Kebab Counter", desc: "Sizzling hot kebabs grilled live off the skewer to order.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80" },
+      { category: "Live Food Counters", name: "Chaat Counter", desc: "Tangy, crunchy street-style chaats assembled fresh with flair.", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80" },
+      { category: "Live Food Counters", name: "Dessert Counter", desc: "Interactive displays showcasing warm and chilled sweet delights.", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80" }
+    ];
+
+    const menuCategories = ["All", "Hyderabadi Specialities", "Starters", "Main Course", "Desserts", "Live Food Counters"];
+    const menuTabsEl = document.getElementById('menu-tabs');
+    const menuGridEl = document.getElementById('menu-grid');
+
+    function renderMenu(activeCategory) {
+      menuTabsEl.innerHTML = menuCategories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="renderMenu('${cat}')"
+            class="px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+              isActive
+                ? 'bg-gold-champagne text-emerald-deep border-gold-champagne shadow-lg'
+                : 'bg-transparent text-ivory/90 border-gold-champagne/40 hover:border-gold-champagne hover:text-gold-champagne'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = activeCategory === "All"
+        ? menuItems
+        : menuItems.filter(item => item.category === activeCategory);
+
+      menuGridEl.innerHTML = filtered.map(item => `
+        <div class="fade-in-card bg-emerald-dark/80 rounded-2xl overflow-hidden border border-gold-champagne/25 hover:border-gold-champagne/60 transition-all flex flex-col shadow-lg">
+          <div class="h-44 overflow-hidden">
+            <img
+              src="${item.img}"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x400/0C2A22/D6B36A?text=${encodeURIComponent(item.name)}';"
+              alt="${item.name}"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <span class="text-[10px] uppercase tracking-[0.18em] text-gold-champagne font-semibold mb-1.5">${item.category}</span>
+            <h3 class="font-serif text-lg font-bold text-white mb-1.5">${item.name}</h3>
+            <p class="text-xs text-ivory/75 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderMenu("All");
+
+    // Enquiry Form Submit Handler
+    const bookingForm = document.getElementById('booking-form');
+    const formSuccess = document.getElementById('form-success');
+    const formSuccessText = document.getElementById('form-success-text');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const eventType = document.getElementById('eventType').value || 'your event';
+      formSuccessText.textContent = `Thank you, ${name}. Your enquiry for ${eventType} has been received. Our team will reach out to you shortly.`;
+      formSuccess.classList.remove('hidden');
+      bookingForm.reset();
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+<style>
+  html { scroll-padding-top: 5rem; }
+  #hero { min-height: 100svh; }
+  #mobile-menu { max-height: calc(100dvh - 5rem); overflow-y: auto; }
+  input, select, textarea { font-size: 16px !important; min-width: 0; }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    #navbar nav { display: none !important; }
+    #mobile-menu-btn { display: block !important; }
+    #mobile-menu:not(.hidden) { display: block !important; }
+  }
+  @media (max-width: 1023px) { #about .absolute.-bottom-6 { right: .75rem !important; } }
+  @media (max-width: 400px) {
+    #navbar a[href="#hero"] .font-serif.block { font-size: 1.05rem; }
+    #hero h1 { font-size: 2rem; }
+    #contact .rounded-3xl { padding: 1.5rem; }
+  }
+  @media (max-height: 750px) { .scroll-indicator { display: none !important; } }
+</style>
+<script id="ss-fix">
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'booking-form') return;
+    e.preventDefault();
+    e.stopPropagation();
+    const ids = ['fullName','phone','email','eventType','eventDate','guestCount','message'];
+    const text = ids.map(id => [id, document.getElementById(id).value])
+      .filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
+    window.open('https://wa.me/918639634055?text=' + encodeURIComponent(text), '_blank');
+  }, true);
+</script>
+
+</body>
+</html>
